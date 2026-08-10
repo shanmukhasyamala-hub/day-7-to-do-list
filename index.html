@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="TaskFlow - Premium JavaScript Todo List">
+
+    <title>TaskFlow | Premium Todo</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Effects -->
+    <div class="background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- APP -->
+    <div class="app-container">
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">✓</span>
+
+                <span>
+                    Task<span class="logo-highlight">Flow</span>
+                </span>
+            </a>
+
+            <div class="nav-actions">
+
+                <button
+                    class="nav-button"
+                    id="themeToggle"
+                    title="Toggle theme"
+                    aria-label="Toggle theme">
+                    ☼
+                </button>
+
+                <button
+                    class="nav-button"
+                    id="exportBtn"
+                    title="Export tasks"
+                    aria-label="Export tasks">
+                    ↥
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    PERSONAL PRODUCTIVITY
+                </div>
+
+                <h1>
+                    Turn your plans
+                    <span>into progress.</span>
+                </h1>
+
+                <p>
+                    Organize your day, prioritize what matters,
+                    and keep moving forward with a focused workspace.
+                </p>
+
+            </div>
+
+
+            <div class="date-card">
+
+                <span id="currentDay">
+                    Monday
+                </span>
+
+                <strong id="currentDate">
+                    Aug 10, 2026
+                </strong>
+
+                <div class="date-line"></div>
+
+                <small>
+                    Stay focused. Keep building.
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    ◎
+                </div>
+
+                <div>
+                    <span>Total Tasks</span>
+                    <strong id="totalTasks">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    ✓
+                </div>
+
+                <div>
+                    <span>Completed</span>
+                    <strong id="completedTasks">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    ◷
+                </div>
+
+                <div>
+                    <span>Pending</span>
+                    <strong id="pendingTasks">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card progress-card">
+
+                <div class="progress-header">
+
+                    <span>Daily Progress</span>
+
+                    <strong id="progressText">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <span id="progressBar"></span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAIN WORKSPACE -->
+        <main class="workspace">
+
+
+            <!-- CREATE TASK -->
+            <section class="panel create-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            QUICK CAPTURE
+                        </div>
+
+                        <h2>
+                            Create a task
+                        </h2>
+
+                    </div>
+
+                    <span class="keyboard">
+                        ENTER ↵
+                    </span>
+
+                </div>
+
+
+                <form id="taskForm">
+
+                    <div class="form-group">
+
+                        <label for="taskInput">
+                            Task title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What needs to be done?"
+                            maxlength="100"
+                            autocomplete="off"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="categoryInput">
+                                Category
+                            </label>
+
+                            <select id="categoryInput">
+
+                                <option value="Work">
+                                    Work
+                                </option>
+
+                                <option value="Study">
+                                    Study
+                                </option>
+
+                                <option value="Personal">
+                                    Personal
+                                </option>
+
+                                <option value="Health">
+                                    Health
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="priorityInput">
+                                Priority
+                            </label>
+
+                            <select id="priorityInput">
+
+                                <option value="low">
+                                    Low
+                                </option>
+
+                                <option value="medium" selected>
+                                    Medium
+                                </option>
+
+                                <option value="high">
+                                    High
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="dueDateInput">
+                            Due date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dueDateInput">
+
+                    </div>
+
+
+                    <button
+                        class="add-button"
+                        type="submit">
+
+                        <span>+</span>
+
+                        Add Task
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- TASKS -->
+            <section class="panel tasks-panel">
+
+                <div class="tasks-header">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            YOUR WORKSPACE
+                        </div>
+
+                        <h2>
+                            My Tasks
+
+                            <span
+                                class="task-counter"
+                                id="visibleCount">
+                                0
+                            </span>
+
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        class="clear-button"
+                        id="clearCompleted">
+
+                        Clear completed
+
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH + FILTERS -->
+                <div class="toolbar">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search your tasks..."
+                            autocomplete="off">
+
+                    </div>
+
+
+                    <div class="filters">
+
+                        <button
+                            class="filter active"
+                            data-filter="all">
+
+                            All
+
+                        </button>
+
+                        <button
+                            class="filter"
+                            data-filter="active">
+
+                            Active
+
+                        </button>
+
+                        <button
+                            class="filter"
+                            data-filter="completed">
+
+                            Done
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CATEGORY FILTER -->
+                <div class="category-filters">
+
+                    <button
+                        class="category-filter active"
+                        data-category="all">
+
+                        All
+
+                    </button>
+
+                    <button
+                        class="category-filter"
+                        data-category="Work">
+
+                        Work
+
+                    </button>
+
+                    <button
+                        class="category-filter"
+                        data-category="Study">
+
+                        Study
+
+                    </button>
+
+                    <button
+                        class="category-filter"
+                        data-category="Personal">
+
+                        Personal
+
+                    </button>
+
+                    <button
+                        class="category-filter"
+                        data-category="Health">
+
+                        Health
+
+                    </button>
+
+                </div>
+
+
+                <!-- TASK LIST -->
+                <div
+                    class="task-list"
+                    id="taskList">
+                </div>
+
+
+                <!-- EMPTY STATE -->
+                <div
+                    class="empty-state"
+                    id="emptyState">
+
+                    <div class="empty-icon">
+                        ✦
+                    </div>
+
+                    <h3>
+                        No tasks yet
+                    </h3>
+
+                    <p>
+                        Add your first task and start making progress.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <span>
+                TaskFlow • Day 7 JavaScript Project
+            </span>
+
+            <span>
+                HTML • CSS • JavaScript
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div
+        class="toast"
+        id="toast">
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
